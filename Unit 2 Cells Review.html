@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 2 Cells Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: clear, encouraging, no clutter
+   IDEA a set of stained microscope slides: hematoxylin violet band, eosin pink, chloroplast green
+   PICTURE the big flashcard in the middle, with its concept drawn on it (cell, membrane, chromosome)
+   COLOUR white ground, violet band, pink accent, green for correct; deep violet at night
+   TYPE Lexend display + Atkinson Hyperlegible text
+   LAYOUT violet band (title, progress, tabs) then the tool; phone stacks title, card, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#110d1f);--ink:light-dark(#1a1530,#efeaff);--mut:light-dark(#575070,#b4aacf);--band:light-dark(#3b2a8c,#231a55);--pk:light-dark(#c92a63,#ff6b9a);--gr:light-dark(#1b7f45,#4cd387);--panel:light-dark(#f5f2fc,#1a1530);--line:light-dark(#d9d1ee,#3a2f5c);--c1:light-dark(#1b7f45,#4cd387);--c2:light-dark(#c92a63,#ff6b9a);--c3:light-dark(#2d5fd0,#86abff);--okbg:light-dark(#e3f5e9,#12301f);--badbg:light-dark(#fde6ee,#3b1426)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{background:var(--band);color:#fff;padding-top:28px}
+.wrap{max-width:1240px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+.hd h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+.hd p{margin:8px 0 0;color:#ddd5ff;max-width:52ch}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stat b{display:block;font:600 30px/1 Lexend,sans-serif;white-space:nowrap}
+.stat span{font-size:14px;color:#ddd5ff}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:24px;padding-bottom:0}
+.tabs button{flex:none;font:600 16px Lexend,sans-serif;color:#fff;background:transparent;border:0;border-radius:12px 12px 0 0;padding:12px 18px;min-height:48px;cursor:pointer}
+.tabs button:hover{background:rgba(255,255,255,.12)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding-top:28px;padding-bottom:40px}
+.view{display:none}.view.on{display:block}
+button,select,input{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.ok{background:var(--gr);border-color:var(--gr);color:#fff}
+.btn.no{background:var(--pk);border-color:var(--pk);color:#fff}
+:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;margin-top:20px}
+.card{perspective:1400px;width:100%;height:min(400px,62vh);min-height:330px;background:none;border:0;padding:0;cursor:pointer;display:block;text-align:left}
+.inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:2px solid var(--line);background:var(--panel);padding:26px clamp(20px,4vw,40px);display:flex;flex-direction:column;overflow:auto}
+.back{transform:rotateY(180deg);background:var(--bg);border-color:var(--ink)}
+.tag{font-size:14px;font-weight:700;color:var(--mut);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.face svg{width:min(220px,50%);height:auto;margin:6px auto 0;display:block;flex:none}
+.front .q{font:600 clamp(22px,3vw,30px)/1.2 Lexend,sans-serif;text-align:center;margin:auto 0;text-wrap:balance}
+.back .a{font-size:clamp(18px,2.2vw,21px);margin:auto 0;white-space:pre-line}
+.hint{font-size:14px;color:var(--mut);text-align:center}
+.acts{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.acts .btn{min-width:130px}
+.side{border-left:2px solid var(--line);padding-left:28px}
+.side h3{font-size:20px;margin-bottom:12px}
+.meter{margin:14px 0}
+.meter .l{display:flex;justify-content:space-between;font-size:15px;gap:8px}
+.meter .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:4px}
+.meter .bar i{display:block;height:100%;border-radius:5px}
+.side p{font-size:15px;color:var(--mut)}
+kbd{font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.qz{max-width:820px}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:16px 0}
+.prog i{display:block;height:100%;background:var(--pk);transition:width .3s}
+.qq{font:600 clamp(22px,2.8vw,28px)/1.25 Lexend,sans-serif;margin:10px 0 18px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;min-height:56px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-size:15px}
+.opt.right{border-color:var(--gr);background:var(--okbg)}
+.opt.wrong{border-color:var(--pk);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:14px 18px;border-radius:14px;border-left:6px solid var(--gr);background:var(--okbg)}
+.fb.bad{border-color:var(--pk);background:var(--badbg)}
+.big{font:700 clamp(56px,9vw,88px)/1 Lexend,sans-serif}
+.miss{padding:0;list-style:none}
+.miss li{padding:12px 0;border-bottom:1px solid var(--line)}
+.miss small{display:block;color:var(--mut);font-size:15px}
+.tin{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tin input{flex:1 1 240px;font-size:18px;min-height:52px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.tin input:focus{border-color:var(--ink)}
+.sortlist{display:grid;gap:8px;margin-top:16px}
+.srow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px;background:var(--panel);border:2px solid transparent}
+.srow.right{border-color:var(--gr);background:var(--okbg)}.srow.wrong{border-color:var(--pk);background:var(--badbg)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{min-height:40px;padding:4px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pool,.ans{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:12px;border-radius:14px;border:2px dashed var(--line)}
+.ans{border-style:solid;background:var(--panel)}
+.pool button,.ans button{min-height:44px;padding:6px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.ans button.right{border-color:var(--gr);background:var(--okbg)}.ans button.wrong{border-color:var(--pk);background:var(--badbg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:16px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-family:Lexend,sans-serif;font-weight:600;font-size:15px}
+td select{min-height:44px;font-size:16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:4px 8px;width:100%}
+td select.right{border-color:var(--gr);background:var(--okbg)}td select.wrong{border-color:var(--pk);background:var(--badbg)}
+.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.fix h3{grid-column:1/-1;font-size:19px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.fix .k{font:700 13px Atkinson Hyperlegible,sans-serif;padding:2px 10px;border-radius:999px;color:#fff;background:var(--pk)}
+.fix .k.add{background:var(--c3)}
+.fix .y{color:var(--mut);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--pk) 60%,transparent)}
+.fix .y.keep{text-decoration:none}
+.fix p{margin:4px 0}.fix p small{display:block;font-weight:700;font-size:13px;color:var(--mut);text-decoration:none}
+.how{background:var(--panel);border-top:2px solid var(--line);padding-top:40px;padding-bottom:48px}
+.how h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:20px}
+.hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.hgrid h3{font-size:18px;margin-bottom:6px}
+.hgrid p{margin:0;font-size:16px}
+.hgrid a{color:var(--pk);font-weight:700}
+.plan{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:2px solid var(--line);padding-top:20px}
+.plan b{font-family:Lexend,sans-serif}
+@media(max-width:900px){.fl{grid-template-columns:minmax(0,1fr)}.side{border-left:0;padding-left:0;border-top:2px solid var(--line);padding-top:16px}.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hgrid,.plan,.fix{grid-template-columns:minmax(0,1fr)}.stats{gap:20px}.stat b{font-size:24px}.card{height:420px}.acts .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.inner,.prog i{transition:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i1" viewBox="0 0 160 110"><ellipse cx="80" cy="58" rx="72" ry="46" fill="var(--c1)" fill-opacity=".14"/><ellipse cx="80" cy="55" rx="72" ry="46" fill="none" stroke="var(--c1)" stroke-width="4"/><circle cx="68" cy="52" r="21" fill="var(--band)"/><circle cx="62" cy="45" r="7" fill="#fff" fill-opacity=".35"/><circle cx="72" cy="57" r="5" fill="var(--pk)"/><ellipse cx="118" cy="38" rx="15" ry="8" fill="var(--c1)"/><path d="M107 38h22M112 34v8M118 34v8M124 34v8" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><ellipse cx="116" cy="74" rx="14" ry="8" fill="var(--pk)"/><path d="M105 74q4-6 8 0t8 0t8 0" stroke="#fff" fill="none" stroke-width="1.6"/><ellipse cx="32" cy="72" rx="12" ry="6" fill="var(--c1)" fill-opacity=".75"/><g fill="var(--ink)"><circle cx="38" cy="34" r="2.5"/><circle cx="96" cy="58" r="2.5"/><circle cx="50" cy="88" r="2.5"/><circle cx="100" cy="92" r="2.5"/></g></symbol>
+<symbol id="i2" viewBox="0 0 160 110"><g id="mem"></g></symbol>
+<symbol id="i3" viewBox="0 0 160 110"><path d="M62 10Q88 55 62 100" stroke="var(--c3)" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M98 10Q72 55 98 100" stroke="var(--c3)" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M58 14Q82 55 58 96M94 14Q70 55 94 96" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="80" cy="55" r="9" fill="var(--pk)"/><circle cx="77" cy="52" r="3" fill="#fff" fill-opacity=".5"/></symbol>
+</defs></svg>
+
+<header class="band top"><div class="wrap">
+<div class="hd"><div><h1>Unit 2 cells review</h1><p>Built from Ryan's honors review sheet, with the shaky answers fixed. Your progress saves in this browser.</p></div>
+<div class="stats"><div class="stat"><b id="sKnown">0/0</b><span>flashcards known</span></div><div class="stat"><b id="sBest">–</b><span>best quiz score</span></div><div class="stat"><b id="sMiss">0</b><span>quiz mistakes to redo</span></div></div></div>
+<nav class="tabs" role="tablist" aria-label="Study modes">
+<button role="tab" data-v="cards">Flashcards</button><button role="tab" data-v="quiz">Practice quiz</button><button role="tab" data-v="type">Type the term</button><button role="tab" data-v="sort">Sort it</button><button role="tab" data-v="fixes">Sheet fixes</button>
+</nav></div></header>
+
+<main class="band"><div class="wrap">
+
+<section class="view" id="v-cards">
+<div class="row" id="fFilter"></div>
+<div class="fl"><div>
+<button class="card" id="card" aria-label="Flashcard, press to flip"><div class="inner"><div class="face front" id="cf"></div><div class="face back" id="cb"></div></div></button>
+<div class="acts" id="cActs"><button class="btn no" id="again">Again (1)</button><button class="btn ok" id="got">Got it (2)</button></div>
+</div>
+<aside class="side"><h3>This deck</h3><div id="meters"></div>
+<p>Say the answer out loud before you flip. Cards you miss come back three cards later until you get them.</p>
+<p><kbd>Space</kbd> flip &nbsp;<kbd>1</kbd> again &nbsp;<kbd>2</kbd> got it</p>
+<div class="row"><button class="btn" id="shuf">Shuffle</button><button class="btn" id="resetK">Reset known</button></div></aside></div>
+</section>
+
+<section class="view" id="v-quiz"><div class="qz">
+<div class="row" id="qFilter"></div>
+<div class="row" style="margin-top:10px"><label for="qCount">Questions</label><select id="qCount" class="chip"><option>10</option><option selected>20</option><option value="999">All</option></select>
+<button class="chip" id="qMiss" aria-pressed="false">Only my mistakes</button><button class="btn pri" id="qStart">New quiz</button></div>
+<div id="qBox"></div></div></section>
+
+<section class="view" id="v-type"><div class="qz">
+<p style="margin:0;color:var(--mut)">Recall beats recognition. Type the vocab word, no choices given. Small spelling slips are flagged but counted.</p>
+<div class="prog"><i id="tProg"></i></div>
+<div class="tag" id="tTag"></div><div class="qq" id="tQ"></div>
+<form class="tin" id="tForm"><input id="tIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"><button class="btn pri" id="tBtn">Check</button><button type="button" class="btn" id="tShow">Show</button></form>
+<div id="tFb"></div><p id="tScore" style="color:var(--mut)"></p></div></section>
+
+<section class="view" id="v-sort">
+<div class="row" id="sTabs"></div><div id="sBox" class="qz" style="margin-top:12px"></div>
+</section>
+
+<section class="view" id="v-fixes"><div class="qz" style="max-width:1000px">
+<h2 style="font-size:30px">Fix these before the test</h2>
+<p style="color:var(--mut)">These are the answers on your sheet that were wrong, blank or too thin for full credit. The ones not listed here were good.</p>
+<div id="fixList"></div></div></section>
+</div></main>
+
+<section class="band how"><div class="wrap">
+<h2>How to study this (what actually works)</h2>
+<div class="hgrid">
+<div><h3>Active recall</h3><p>Pull answers out of your head instead of rereading. Use <a href="#type">Type the term</a> and say each flashcard answer before you flip it.</p></div>
+<div><h3>Spaced repetition</h3><p>Three 20-minute sessions on different days beat one 60-minute cram. Missed cards come back until you know them.</p></div>
+<div><h3>Mix the topics</h3><p>Run the <a href="#quiz">practice quiz</a> on all concepts at once. Switching topics makes you work out <i>which</i> idea fits, which is what the test asks.</p></div>
+<div><h3>Explain it out loud</h3><p>Teach someone (or nobody) what happens to a plant cell in salt water and why. If you get stuck, that's the gap to study.</p></div>
+</div>
+<div class="plan">
+<p><b>Day 1.</b> Read the <a href="#fixes">sheet fixes</a>. Do all flashcards until every card is known.</p>
+<p><b>Day 2.</b> 20-question quiz on all concepts, then all five <a href="#sort">sort games</a>. Redo your mistakes.</p>
+<p><b>Night before.</b> One full quiz plus Type the term. Review only the missed ones, then sleep. Sleep locks it in.</p>
+</div></div></section>
+
+<script>
+{
+const C={1:'Cells & organelles',2:'Membrane & transport',3:'Cell cycle & cancer'};
+const cards=[
+[1,'Where does photosynthesis happen, and in which cells?','The chloroplast.\nFound in plant cells (and algae), not in animal cells.'],
+[1,'Prokaryotic cell','No nucleus and no membrane-bound organelles. DNA sits in the cytoplasm (nucleoid). Smaller and simpler. Example: bacteria.'],
+[1,'Eukaryotic cell','Has a nucleus and membrane-bound organelles. Plants, animals, fungi, protists.'],
+[1,'What do ALL cells have (prokaryotic and eukaryotic)?','Cell membrane, cytoplasm, DNA and ribosomes.'],
+[1,'Vacuole','Sac-like structure that stores water, salts, proteins and carbohydrates. Plant cells have one large central vacuole.'],
+[1,'The 3 parts of the cell theory','1. All living things are made of one or more cells.\n2. The cell is the basic unit of structure and function of life.\n3. All cells come from pre-existing cells.'],
+[1,'The TWO places ribosomes are found','Attached to the rough ER, and free in the cytoplasm.\nRibosomes make proteins.'],
+[1,'Which organelle is in animal cells but NOT plant cells?','Centrioles. They help organize the spindle during cell division.'],
+[1,'Lysosome: what does it do?','Holds digestive enzymes that break down food particles, worn-out organelles and invading bacteria. The cell\'s clean-up crew.'],
+[1,'What happens if lysosomes are damaged?','Their enzymes can leak out and digest the cell itself, or waste builds up inside the cell because nothing breaks it down.'],
+[1,'Which organelle supplies energy to the cell?','Mitochondria. They do cellular respiration, turning glucose into ATP.'],
+[1,'Cell wall','Rigid layer outside the membrane in plants (made of cellulose), fungi and bacteria. Gives support and keeps plant cells from bursting.'],
+[1,'Nucleus','Holds the cell\'s DNA and controls the cell\'s activities. Only in eukaryotic cells.'],
+[2,'Homeostasis','Keeping stable internal conditions even when the outside changes.'],
+[2,'Which structure maintains homeostasis, and why?','The cell membrane. It is selectively permeable: it controls what enters and leaves the cell.'],
+[2,'What is the cell membrane made of?','A phospholipid bilayer, with proteins embedded in it.'],
+[2,'Phospholipid: polar vs nonpolar part','Heads are polar (hydrophilic, face water).\nTails are nonpolar (hydrophobic, hide in the middle).'],
+[2,'What crosses the membrane easily by diffusion?','Small, nonpolar molecules like O₂ and CO₂.'],
+[2,'Passive transport','Movement from high to low concentration (down the gradient). Needs NO energy.'],
+[2,'Simple diffusion','Small nonpolar molecules slip straight through the bilayer from high to low concentration.'],
+[2,'Facilitated diffusion','Larger or charged molecules (glucose, ions) move high to low THROUGH a channel or carrier protein. Still no energy.'],
+[2,'Osmosis','Diffusion of WATER across a selectively permeable membrane.'],
+[2,'Hypertonic solution','More solute outside than inside the cell.\nWater leaves, cell shrinks. (Plant cell: plasmolysis.)'],
+[2,'Hypotonic solution','Less solute outside than inside the cell.\nWater enters, cell swells. Animal cells may burst; plant cells become turgid.'],
+[2,'Isotonic solution','Equal solute concentration inside and outside. Water moves in and out at the same rate, so no net change (dynamic equilibrium).'],
+[2,'Active transport','Moving materials from low to high concentration (against the gradient). Uses energy (ATP).'],
+[2,'The 3 types of active transport','Protein pumps (e.g. sodium-potassium pump), endocytosis and exocytosis.'],
+[2,'Endocytosis vs exocytosis','Endocytosis: membrane wraps around material to bring it IN.\nExocytosis: vesicle fuses with membrane to push material OUT.\nBoth use energy.'],
+[2,'Pinocytosis vs phagocytosis','Pinocytosis = "cell drinking": takes in liquids.\nPhagocytosis = "cell eating": engulfs solids, like a bacterium.'],
+[2,'"Down the concentration gradient" means...','Passive transport: high to low concentration.'],
+[2,'Turgor pressure','The push of water in the central vacuole against the plant cell wall. High turgor = firm (turgid) cell.'],
+[2,'Plant cell in hypertonic, isotonic, hypotonic','Hypertonic: turgor ↓, vacuole ↓, plasmolyzes.\nIsotonic: stays the same, flaccid.\nHypotonic: turgor ↑, vacuole ↑, turgid (cell wall stops it bursting).'],
+[3,'Levels of organization, smallest to largest','Cell → tissue → organ → organ system → organism.'],
+[3,'Embryonic vs adult stem cells','Embryonic: can become almost any cell type (pluripotent).\nAdult: can only become a few cell types in their tissue (multipotent); used for repair.'],
+[3,'The cell cycle in order','G1 → S → G2 → M (mitosis) → cytokinesis.\nG1 + S + G2 = interphase.'],
+[3,'G1 phase','Cell grows, makes proteins and organelles, does its normal job.'],
+[3,'S phase','DNA is replicated. Each chromosome is copied into two identical sister chromatids joined at the centromere.'],
+[3,'G2 phase','Cell keeps growing and gets ready to divide: makes the organelles and proteins needed for mitosis.'],
+[3,'The phases of mitosis in order','Prophase, metaphase, anaphase, telophase (PMAT).'],
+[3,'Prophase','Chromatin condenses into chromosomes, the nuclear envelope breaks down, spindle fibers form and centrioles move to opposite poles.'],
+[3,'Metaphase','Chromosomes line up across the middle of the cell. Spindle fibers attach at the centromeres. (M = middle.)'],
+[3,'Anaphase','Sister chromatids are pulled apart to opposite ends of the cell. (A = apart.)'],
+[3,'Telophase','Nuclear envelopes re-form around each set of chromosomes, which uncoil back into chromatin. Cytokinesis begins.'],
+[3,'Cytokinesis: plant vs animal','Animal: a cleavage furrow pinches the cell in two.\nPlant: a cell plate forms in the middle and becomes the new cell wall.'],
+[3,'Cancer','Uncontrolled cell division. The cells ignore the normal cell-cycle controls.'],
+[3,'Benign vs malignant tumor','Benign: abnormal mass that stays in one place and doesn\'t spread. Not cancer, but not normal tissue.\nMalignant: cancerous; invades nearby tissue and can spread (metastasize).'],
+[3,'Carcinogen','Anything that can cause cancer: UV rays, tobacco smoke, HPV, radiation, asbestos.'],
+[3,'Centromere','The spot (the red dot) where the two sister chromatids are held together.'],
+[3,'Mitotic index','(Cells in mitosis ÷ total cells) × 100.\nA high index means cells are dividing fast, a possible sign of cancer, since healthy cells spend most time in interphase.'],
+[3,'Why does DNA condense before mitosis?','Compact chromosomes are easier to move and split evenly, and less likely to tangle or break.'],
+[3,'Chromatin vs chromosome','Chromatin: loose, spread-out DNA during interphase.\nChromosome: tightly coiled DNA you can see during mitosis.']];
+const qs=[
+[1,'Which process takes place in the chloroplast?',['Cellular respiration','Photosynthesis','Protein synthesis','Digestion'],1,'Chloroplasts capture light to make glucose. Mitochondria do cellular respiration.'],
+[1,'Which kind of cell has chloroplasts?',['Animal cells','Plant cells','All cells','Only bacteria'],1,'Plant cells (and algae) have chloroplasts; animal cells do not.'],
+[1,'Which structure do prokaryotic cells have?',['Nucleus','Mitochondria','Ribosomes','Golgi apparatus'],2,'Every cell has ribosomes. Prokaryotes lack a nucleus and membrane-bound organelles.'],
+[1,'What is the key difference between eukaryotic and prokaryotic cells?',['Only eukaryotes have DNA','Eukaryotes have a nucleus and membrane-bound organelles','Only prokaryotes have a cell membrane','Prokaryotes are larger'],1,'Both have DNA, a membrane, cytoplasm and ribosomes. Only eukaryotes have a nucleus and membrane-bound organelles.'],
+[1,'Cells store water, salts, proteins and carbohydrates in...',['Lysosomes','Vacuoles','Ribosomes','Centrioles'],1,'Vacuoles are the storage sacs. Plants have one big central vacuole.'],
+[1,'Which statement is NOT part of the cell theory?',['All living things are made of cells','The cell is the basic unit of life','All cells come from pre-existing cells','All cells have a nucleus'],3,'Prokaryotes have no nucleus, so this can\'t be part of the cell theory.'],
+[1,'Where are ribosomes found?',['In the nucleus and Golgi','On the rough ER and free in the cytoplasm','On the smooth ER and cell wall','Only inside mitochondria'],1,'Rough ER is "rough" because ribosomes stud it; others float free in the cytoplasm.'],
+[1,'Which organelle would you NOT find in a plant cell?',['Central vacuole','Chloroplast','Centrioles','Cell wall'],2,'Centrioles are in animal cells. The other three are plant features.'],
+[1,'What might happen if a cell\'s lysosomes were damaged?',['The cell could not make proteins','Digestive enzymes could leak and damage the cell, or waste would build up','Photosynthesis would stop','DNA could not be copied'],1,'Lysosomes hold digestive enzymes. Broken lysosomes leak them, and broken-down waste piles up.'],
+[1,'Which organelle supplies energy to the cell?',['Nucleus','Mitochondria','Ribosome','Vacuole'],1,'Mitochondria make ATP in cellular respiration.'],
+[2,'Homeostasis means...',['The cell growing larger','Keeping stable internal conditions','Water moving across a membrane','The cell dividing'],1,'Homeostasis = a steady internal environment.'],
+[2,'The cell membrane helps keep homeostasis because it is...',['Rigid','Selectively permeable','Made of cellulose','Fully permeable'],1,'It lets some things through and keeps others out.'],
+[2,'Which part of a phospholipid is polar?',['The fatty acid tails','The phosphate heads','Neither part','Both parts'],1,'Polar heads face water; nonpolar tails hide in the middle.'],
+[2,'Which molecule crosses the membrane most easily by simple diffusion?',['Glucose','Sodium ions (Na⁺)','Oxygen (O₂)','Proteins'],2,'Small and nonpolar = slips right through the bilayer.'],
+[2,'Passive transport...',['Requires ATP','Moves molecules from low to high concentration','Needs no energy and moves high to low','Only moves large particles'],2,'Passive = down the gradient, no energy.'],
+[2,'Glucose moves through a channel protein from high to low concentration. This is...',['Simple diffusion','Facilitated diffusion','Active transport','Exocytosis'],1,'Through a protein but still high to low with no energy = facilitated diffusion.'],
+[2,'Osmosis is the diffusion of...',['Salt','Glucose','Water','Oxygen'],2,'Osmosis is specifically water.'],
+[2,'A red blood cell is placed in very salty (hypertonic) water. It will...',['Swell and burst','Shrink','Stay the same','Divide'],1,'More solute outside, so water leaves the cell and it shrinks.'],
+[2,'A cell is put in distilled (hypotonic) water. What happens?',['Water leaves and the cell shrinks','Water enters and the cell swells, possibly bursting','Nothing happens','Solutes leave the cell'],1,'Less solute outside, so water moves in.'],
+[2,'A cell in an isotonic solution...',['Gains water','Loses water','Has water moving in and out equally, with no net change','Has no water moving at all'],2,'Trap: water still moves, just equally both ways.'],
+[2,'Active transport...',['Uses energy to move materials against the concentration gradient','Needs no energy','Only moves water','Only moves down the gradient'],0,'Active = energy (ATP), low to high.'],
+[2,'The sodium-potassium pump is an example of...',['Osmosis','Facilitated diffusion','A protein pump (active transport)','Pinocytosis'],2,'It uses ATP to pump ions against their gradients.'],
+[2,'A white blood cell engulfs a bacterium. This is...',['Pinocytosis','Phagocytosis','Exocytosis','Osmosis'],1,'Phagocytosis = cell eating a solid.'],
+[2,'A cell releases hormones packed in vesicles. This is...',['Endocytosis','Exocytosis','Diffusion','Osmosis'],1,'Exo = exit.'],
+[2,'What is the difference between pinocytosis and phagocytosis?',['Pinocytosis takes in liquids; phagocytosis takes in solids','Pinocytosis takes in solids; phagocytosis takes in liquids','Both release materials','Only phagocytosis uses energy'],0,'Pino = drinking, phago = eating.'],
+[2,'Do endocytosis and exocytosis need energy?',['Neither does','Only endocytosis','Both do','Only exocytosis'],2,'Both are active transport.'],
+[2,'"Moving down the concentration gradient" describes...',['Active transport','Passive transport','Protein pumps','Endocytosis'],1,'Down = high to low = passive.'],
+[2,'A solution with a higher solute concentration than the cell is...',['Hypotonic','Isotonic','Hypertonic','Neutral'],2,'Hyper = more.'],
+[2,'A plant cell in a hypertonic solution will...',['Become turgid','Plasmolyze: the vacuole shrinks and the membrane pulls away from the wall','Burst','Stay exactly the same'],1,'Water leaves the central vacuole, turgor pressure drops.'],
+[2,'Why doesn\'t a plant cell burst in a hypotonic solution?',['Its large vacuole','The cell wall pushes back','Its chloroplasts','It has no membrane'],1,'The rigid cell wall resists, so the cell becomes turgid instead.'],
+[2,'In a hypotonic solution, a plant cell\'s turgor pressure...',['Increases','Decreases','Stays the same','Disappears'],0,'Water rushes into the vacuole and pushes on the wall.'],
+[3,'Which is the correct order of organization?',['Tissue → cell → organ → organism','Cell → tissue → organ → organ system → organism','Organ → tissue → cell → organism','Cell → organ → tissue → organism'],1,'Small to large: cell, tissue, organ, organ system, organism.'],
+[3,'How are embryonic stem cells different from adult stem cells?',['They can only become one cell type','They can become almost any cell type','They are only found in adults','They are cancer cells'],1,'Embryonic = pluripotent. Adult = limited (multipotent).'],
+[3,'During which phase is DNA replicated?',['G1','S','G2','Mitosis'],1,'S = synthesis of DNA.'],
+[3,'What is the correct order of the cell cycle?',['S, G1, G2, M','G1, S, G2, M','G1, G2, S, M','M, G2, S, G1'],1,'G1 grow, S copy DNA, G2 prepare, M divide.'],
+[3,'In which phase do chromosomes line up in the middle?',['Prophase','Metaphase','Anaphase','Telophase'],1,'M for middle.'],
+[3,'In which phase are sister chromatids pulled apart?',['Prophase','Metaphase','Anaphase','Telophase'],2,'A for apart.'],
+[3,'The nuclear envelope breaks down and chromatin condenses in...',['Prophase','Metaphase','Anaphase','Telophase'],0,'Prophase is the "prepare" step.'],
+[3,'Nuclear envelopes re-form around the chromosomes in...',['Prophase','Metaphase','Anaphase','Telophase'],3,'Telophase is prophase in reverse.'],
+[3,'In plant cells, cytokinesis happens by forming a...',['Cleavage furrow','Cell plate','Spindle','Centromere'],1,'The rigid wall can\'t pinch, so a cell plate builds a new wall down the middle.'],
+[3,'Cancer is best described as...',['Cell death','Uncontrolled cell division','A shortage of DNA','A type of vacuole'],1,'Cancer cells ignore cell-cycle controls.'],
+[3,'What is the difference between malignant and benign tumors?',['Benign tumors are normal tissue','Malignant tumors invade and can spread; benign tumors stay in place','Both spread through the body','Malignant tumors never spread'],1,'Benign is still an abnormal mass, just not invasive.'],
+[3,'Which of these is NOT a carcinogen?',['UV rays','Tobacco smoke','HPV','Vitamin C'],3,'UV, tobacco smoke and HPV can all cause cancer.'],
+[3,'What holds the two sister chromatids together?',['Centriole','Centromere','Centrosome','Cell plate'],1,'Centromere. Don\'t mix it up with centriole.'],
+[3,'30 of 200 cells in a sample are in mitosis. What is the mitotic index?',['15%','30%','6.7%','85%'],0,'30 ÷ 200 × 100 = 15%.'],
+[3,'A very high mitotic index in a tissue may mean...',['The tissue is dead','Cells are dividing rapidly, possibly cancer','All cells are in G1','The tissue is healthy and resting'],1,'Healthy cells spend most of their time in interphase.'],
+[3,'Why does DNA condense before mitosis?',['To make more DNA','So chromosomes can move and split evenly without tangling or breaking','So DNA can leave the nucleus','To make proteins'],1,'Packed chromosomes are easy to move.'],
+[3,'Cells spend most of their life in...',['Prophase','Interphase','Anaphase','Cytokinesis'],1,'Interphase (G1, S, G2) is most of the cycle.']];
+const typ=[
+[1,'The organelle where photosynthesis happens',['chloroplast','chloroplasts']],
+[1,'Sacs that store water, salts, proteins and carbohydrates',['vacuole','vacuoles']],
+[1,'The organelle that supplies energy (ATP)',['mitochondria','mitochondrion']],
+[1,'Organelle full of digestive enzymes',['lysosome','lysosomes']],
+[1,'Animal-only structures that help organize cell division',['centrioles','centriole']],
+[1,'Cell type with no nucleus',['prokaryotic','prokaryote','prokaryotes']],
+[2,'The cell membrane is a ______ bilayer',['phospholipid']],
+[2,'Keeping stable internal conditions',['homeostasis']],
+[2,'Diffusion of water across a membrane',['osmosis']],
+[2,'Passive transport through a channel or carrier protein',['facilitated diffusion']],
+[2,'A solution with MORE solute than the cell',['hypertonic']],
+[2,'A solution with LESS solute than the cell',['hypotonic']],
+[2,'A solution with equal solute concentration',['isotonic']],
+[2,'"Cell eating" of solid particles',['phagocytosis']],
+[2,'"Cell drinking" of liquids',['pinocytosis']],
+[2,'Releasing material out of the cell in vesicles',['exocytosis']],
+[2,'Water pressure pushing against a plant cell wall',['turgor pressure','turgor']],
+[2,'What a plant cell does in a hypertonic solution',['plasmolysis','plasmolyzes','plasmolyze']],
+[3,'Phase where DNA is copied',['s phase','s','synthesis']],
+[3,'Mitosis phase where chromosomes line up in the middle',['metaphase']],
+[3,'Mitosis phase where sister chromatids are pulled apart',['anaphase']],
+[3,'Structure that forms between two new plant cells',['cell plate']],
+[3,'The pinch that splits an animal cell in two',['cleavage furrow','furrow']],
+[3,'Where sister chromatids are joined',['centromere']],
+[3,'A tumor that invades and spreads',['malignant']],
+[3,'Spread of cancer to other parts of the body',['metastasis','metastasize']],
+[3,'Anything that can cause cancer',['carcinogen','carcinogens']],
+[3,'Stem cells that can become almost any cell type',['embryonic','embryonic stem cells']]];
+const fixes=[
+['Fix','Which cells have chloroplasts?','(left blank)','Plant cells (and algae). Animal cells don\'t have them.'],
+['Fix','Which organelle would you not find in a plant cell?','(all three listed, none picked)','Centrioles.'],
+['Fix','What is the importance of lysosomes?','They break down dead cells; damage could trigger apoptosis.','Lysosomes use digestive enzymes to break down food, worn-out organelles and bacteria. If damaged, the enzymes can leak and digest the cell, or waste builds up.'],
+['Fix','Malignant vs benign tumors','Benign tumors are normal.','Benign tumors are NOT normal. They are abnormal masses that stay in one place and don\'t spread. Malignant tumors invade nearby tissue and can metastasize.'],
+['Fix','What does the red dot represent?','Centriomes','Centromere: where the sister chromatids are joined. Not a centriole or centrosome, and watch the spelling.'],
+['Fix','Plant cytokinesis','Plant cells form a plant wall; animal cells have a furrow cleavage.','Plant cells form a cell plate (which becomes the new cell wall). Animal cells form a cleavage furrow.'],
+['Fix','Stages of the cell cycle','G1, S, G2.','G1 (growth), S (DNA replication), G2 (prepare to divide), then M phase (mitosis) and cytokinesis. You left out M.'],
+['Fix','Metaphase','The chromatids are pulled to the center.','The chromosomes line up across the middle, with spindle fibers attached at the centromeres.'],
+['Add','Prophase','Nuclear membrane disappears.','Also: chromatin condenses into visible chromosomes, spindle fibers form, centrioles move to opposite poles.'],
+['Add','The three types of passive transport','Simple diffusion, facilitated diffusion, osmosis.','The question says describe. Simple: small nonpolar molecules pass straight through. Facilitated: through a protein channel/carrier. Osmosis: water moves across the membrane. All high to low, no energy.'],
+['Add','Define homeostasis','Keeping things equal within the cell.','Maintaining stable internal conditions. The membrane helps because it is selectively permeable.'],
+['Add','Plant cell table','Shrinks / Stays the same / Swells','Use the vocab they asked for: hypertonic = plasmolyzes, isotonic = flaccid (normal), hypotonic = turgid. The cell wall stops a plant cell from bursting.'],
+['Add','Embryonic vs adult stem cells','Embryonic can become any cell; adult are limited.','Correct. Add the terms: embryonic = pluripotent, adult = multipotent.'],
+['Add','Transport picture G','Endocystosis; pinocytosis','Spelling: endocytosis.']];
+
+let st={known:[],missed:[],best:null};
+try{const s=JSON.parse(localStorage.getItem('u2cells')||'null');if(s&&typeof s==='object')st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('u2cells',JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ico=c=>`<svg viewBox="0 0 160 110" aria-hidden="true"><use href="#i${c}"/></svg>`;
+const ctag=c=>`<span><i class="dot" style="background:var(--c${c})"></i>${C[c]}</span>`;
+
+/* membrane drawing */
+{let h='';for(let x=8;x<=152;x+=13){if(x>62&&x<98)continue;h+=`<path d="M${x-2} 30v22M${x+2} 30v22M${x-2} 58v22M${x+2} 58v22" stroke="var(--ink)" stroke-opacity=".45" stroke-width="2"/><circle cx="${x}" cy="26" r="6.5" fill="var(--c2)"/><circle cx="${x}" cy="84" r="6.5" fill="var(--c2)"/>`}
+h+='<rect x="66" y="14" width="28" height="82" rx="12" fill="var(--c3)"/><rect x="76" y="14" width="8" height="82" fill="var(--bg)" fill-opacity=".8"/><g fill="var(--c1)"><circle cx="80" cy="6" r="4"/><circle cx="80" cy="50" r="3.5"/><circle cx="80" cy="104" r="4"/></g>';
+$('#mem').innerHTML=h}
+
+/* stats */
+const stats=()=>{$('#sKnown').textContent=`${st.known.length}/${cards.length}`;$('#sBest').textContent=st.best==null?'–':st.best+'%';$('#sMiss').textContent=st.missed.length;
+$('#meters').innerHTML=[1,2,3].map(c=>{const t=cards.filter(x=>x[0]==c).length,k=cards.filter((x,i)=>x[0]==c&&st.known.includes(i)).length;return `<div class="meter"><div class="l"><span>${ctag(c)}</span><span>${k}/${t}</span></div><div class="bar"><i style="width:${k/t*100}%;background:var(--c${c})"></i></div></div>`}).join('')};
+
+const filt=(el,cb)=>{let v=0;const r=()=>{el.innerHTML=[0,1,2,3].map(c=>`<button class="chip" aria-pressed="${c==v}" data-c="${c}">${c?`<i class="dot" style="background:var(--c${c})"></i>${C[c]}`:'All concepts'}</button>`).join('')};r();
+el.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;v=+b.dataset.c;r();cb(v)});return()=>v};
+
+/* flashcards */
+let fc=0,queue=[],flip=false;
+const fGet=filt($('#fFilter'),c=>{fc=c;buildDeck()});
+const buildDeck=()=>{const ids=cards.map((x,i)=>i).filter(i=>!fc||cards[i][0]==fc);let q=ids.filter(i=>!st.known.includes(i));if(!q.length)q=ids;queue=shuf(q);showCard()};
+const showCard=()=>{flip=false;$('#card').classList.remove('flip');
+if(!queue.length){$('#cf').innerHTML=`<div class="tag"><span>Round done</span></div><svg viewBox="0 0 160 110"><use href="#i1"/></svg><div class="q">Nice. Every card in this round is known.</div><div class="hint">Shuffle to go again, or switch concept.</div>`;$('#cb').innerHTML='';$('#cActs').style.visibility='hidden';return}
+$('#cActs').style.visibility='visible';const [c,f,b]=cards[queue[0]];
+$('#cf').innerHTML=`<div class="tag">${ctag(c)}<span>${queue.length} left</span></div>${ico(c)}<div class="q">${esc(f)}</div><div class="hint">Answer out loud, then tap to flip</div>`;
+setTimeout(()=>{$('#cb').innerHTML=`<div class="tag">${ctag(c)}<span>${esc(f)}</span></div><div class="a">${esc(b)}</div><div class="hint">Did you get it?</div>`},flip?0:280)};
+const doFlip=()=>{if(!queue.length)return;flip=!flip;$('#card').classList.toggle('flip',flip)};
+const grade=ok=>{if(!queue.length)return;const id=queue.shift();
+if(ok){if(!st.known.includes(id))st.known.push(id)}else{st.known=st.known.filter(x=>x!==id);queue.splice(Math.min(3,queue.length),0,id)}
+save();stats();showCard()};
+$('#card').addEventListener('click',doFlip);
+$('#again').addEventListener('click',()=>grade(false));$('#got').addEventListener('click',()=>grade(true));
+$('#shuf').addEventListener('click',buildDeck);
+$('#resetK').addEventListener('click',()=>{st.known=[];save();stats();buildDeck()});
+document.addEventListener('keydown',e=>{if(!$('#v-cards').classList.contains('on')||e.target.matches('input,select,textarea'))return;
+if(e.key===' '){e.preventDefault();doFlip()}else if(e.key==='1')grade(false);else if(e.key==='2')grade(true)});
+
+/* quiz */
+let qc=0,qMiss=false,qList=[],qi=0,qScore=0,qWrong=[],qOrder=[];
+filt($('#qFilter'),c=>{qc=c});
+$('#qMiss').addEventListener('click',e=>{qMiss=!qMiss;e.currentTarget.setAttribute('aria-pressed',qMiss)});
+const startQuiz=()=>{let ids=qs.map((x,i)=>i).filter(i=>!qc||qs[i][0]==qc);if(qMiss)ids=ids.filter(i=>st.missed.includes(i));
+if(!ids.length){$('#qBox').innerHTML=`<p class="fb">No mistakes saved for this set. Take a regular quiz first.</p>`;return}
+qList=shuf(ids).slice(0,+$('#qCount').value);qi=0;qScore=0;qWrong=[];renderQ()};
+const renderQ=()=>{if(qi>=qList.length)return endQ();const [c,q,o,a,ex]=qs[qList[qi]];qOrder=shuf(o.map((x,i)=>i));
+$('#qBox').innerHTML=`<div class="prog"><i style="width:${qi/qList.length*100}%"></i></div><div class="tag">${ctag(c)}<span>Question ${qi+1} of ${qList.length}, ${qScore} right</span></div><div class="qq">${esc(q)}</div>
+<div class="opts">${qOrder.map((oi,k)=>`<button class="opt" data-o="${oi}"><b>${'ABCD'[k]}</b><span>${esc(o[oi])}</span></button>`).join('')}</div><div id="qFb"></div>`};
+$('#qBox').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled){const id=qList[qi],[,,o,a,ex]=qs[id],pick=+b.dataset.o,ok=pick===a;
+document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===a)x.classList.add('right')});if(!ok)b.classList.add('wrong');
+if(ok){qScore++;st.missed=st.missed.filter(x=>x!==id)}else{qWrong.push(id);if(!st.missed.includes(id))st.missed.push(id)}save();stats();
+$('#qFb').innerHTML=`<div class="fb ${ok?'':'bad'}"><b>${ok?'Correct.':'Not quite. Answer: '+esc(o[a])}</b> ${esc(ex)}</div><div class="acts" style="justify-content:flex-start"><button class="btn pri" id="qNext">${qi+1<qList.length?'Next question':'See results'}</button></div>`;$('#qNext').focus();return}
+if(e.target.id==='qNext'){qi++;renderQ()}
+if(e.target.id==='qRetry'){qList=shuf(qWrong);qi=0;qScore=0;qWrong=[];renderQ()}
+if(e.target.id==='qAgain')startQuiz()});
+const endQ=()=>{const p=Math.round(qScore/qList.length*100);if(qList.length>=10&&(st.best==null||p>st.best)){st.best=p;save();stats()}
+$('#qBox').innerHTML=`<div class="prog"><i style="width:100%"></i></div><div class="big">${p}%</div><p>${qScore} of ${qList.length} right. ${p>=90?'Test-ready on this set.':p>=75?'Close. Redo the misses below.':'Go back over the flashcards for these, then retry.'}</p>
+${qWrong.length?`<h3 style="margin-top:20px">Review these</h3><ul class="miss">${qWrong.map(i=>`<li>${esc(qs[i][1])}<small>Answer: ${esc(qs[i][2][qs[i][3]])}. ${esc(qs[i][4])}</small></li>`).join('')}</ul>`:''}
+<div class="acts" style="justify-content:flex-start">${qWrong.length?'<button class="btn pri" id="qRetry">Retry the ones I missed</button>':''}<button class="btn" id="qAgain">New quiz</button></div>`};
+$('#qStart').addEventListener('click',startQuiz);
+
+/* type it */
+let tOrder=shuf(typ.map((x,i)=>i)),ti=0,tRight=0,tDone=0,tState=0;
+const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
+const showT=()=>{if(ti>=tOrder.length){tOrder=shuf(tOrder);ti=0}const [c,p]=typ[tOrder[ti]];tState=0;
+$('#tTag').innerHTML=`${ctag(c)}<span>${ti+1} of ${typ.length}</span>`;$('#tQ').textContent=p;$('#tIn').value='';$('#tFb').innerHTML='';$('#tBtn').textContent='Check';$('#tProg').style.width=ti/typ.length*100+'%';
+$('#tScore').textContent=tDone?`${tRight} of ${tDone} right this session`:''};
+const checkT=reveal=>{const [,,acc]=typ[tOrder[ti]],v=norm($('#tIn').value);let ok=false,close=false;
+if(!reveal&&v){ok=acc.some(a=>norm(a)===v);if(!ok)close=acc.some(a=>a.length>4&&lev(norm(a),v)<=2)}
+tDone++;if(ok||close)tRight++;tState=1;$('#tBtn').textContent='Next';
+$('#tFb').innerHTML=`<div class="fb ${ok||close?'':'bad'}"><b>${ok?'Correct.':close?'Counted, but check the spelling:':reveal?'Answer:':'Not quite. Answer:'}</b> ${ok?'':esc(acc[0])}</div>`;
+$('#tScore').textContent=`${tRight} of ${tDone} right this session`};
+$('#tForm').addEventListener('submit',e=>{e.preventDefault();if(tState){ti++;showT();$('#tIn').focus()}else checkT(false)});
+$('#tShow').addEventListener('click',()=>{if(!tState)checkT(true)});
+
+/* sort games */
+const sorts=[
+{n:'Cell cycle order',t:'order',p:'Tap the stages in the order they happen, from G1 to the two new cells.',items:['G1','S','G2','Prophase','Metaphase','Anaphase','Telophase','Cytokinesis']},
+{n:'Passive or active',t:'b',p:'Is each one passive (no energy, high to low) or active (energy, low to high)?',bk:['Passive','Active'],items:[['Simple diffusion',0],['Facilitated diffusion',0],['Osmosis',0],['Sodium-potassium pump',1],['Endocytosis',1],['Exocytosis',1],['Phagocytosis',1],['Pinocytosis',1],['O₂ diffusing into a cell',0],['Glucose moving high to low through a channel protein',0],['Ions pumped from low to high concentration',1],['Water entering a cell in a hypotonic solution',0]]},
+{n:'Prokaryote or eukaryote',t:'b',p:'Which cells have it, or which does it describe?',bk:['Prokaryotic','Eukaryotic','Both'],items:[['Nucleus',1],['Ribosomes',2],['DNA',2],['Cell membrane',2],['Cytoplasm',2],['Mitochondria',1],['Membrane-bound organelles',1],['Bacteria',0],['Plants and animals',1],['DNA floating in a nucleoid region',0]]},
+{n:'Plant or animal',t:'b',p:'Is the structure found in plant cells, animal cells, or both?',bk:['Plant','Animal','Both'],items:[['Chloroplast',0],['Cell wall',0],['Large central vacuole',0],['Centrioles',1],['Mitochondria',2],['Nucleus',2],['Ribosomes',2],['Cell membrane',2],['Cell plate in cytokinesis',0],['Cleavage furrow in cytokinesis',1]]},
+{n:'Plant cell in solutions',t:'table'}];
+let si=0,sel=[],ordAns=[],ordPool=[];
+const sTabs=()=>{$('#sTabs').innerHTML=sorts.map((s,i)=>`<button class="chip" aria-pressed="${i==si}" data-s="${i}">${s.n}</button>`).join('')};
+$('#sTabs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){si=+b.dataset.s;sTabs();renderS()}});
+const renderS=()=>{const s=sorts[si];
+if(s.t==='b'){if(!s.ord)s.ord=shuf(s.items.map((x,i)=>i));sel=s.items.map(()=>-1);
+$('#sBox').innerHTML=`<p>${s.p}</p><div class="sortlist">${s.ord.map(i=>`<div class="srow" data-i="${i}"><span>${esc(s.items[i][0])}</span><div class="seg">${s.bk.map((b,k)=>`<button data-k="${k}" aria-pressed="false">${b}</button>`).join('')}</div></div>`).join('')}</div><div class="acts" style="justify-content:flex-start"><button class="btn pri" id="sCheck">Check</button><button class="btn" id="sReset">Shuffle and reset</button></div><div id="sFb"></div>`}
+else if(s.t==='order'){ordAns=[];ordPool=shuf(s.items);drawOrd()}
+else{const o1=['Increases','Decreases','Stays the same'],o3=['Plasmolyzes (shrinks)','Flaccid (normal)','Turgid (swells)'],rows=[['Hypertonic',1,1,0],['Isotonic',2,2,1],['Hypotonic',0,0,2]];
+$('#sBox').innerHTML=`<p>Fill in how a plant cell responds in each solution, using the vocab your teacher wants.</p><div class="scroll"><table><thead><tr><th>Solution</th><th>Turgor pressure</th><th>Vacuole volume</th><th>Cell shape</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><th>${r[0]}</th>${[o1,o1,o3].map((o,j)=>`<td><select id="pt${i}${j}" data-a="${r[j+1]}" aria-label="${r[0]} ${['turgor pressure','vacuole volume','cell shape'][j]}"><option value="-1">Choose</option>${o.map((x,k)=>`<option value="${k}">${x}</option>`).join('')}</select></td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="acts" style="justify-content:flex-start"><button class="btn pri" id="sCheck">Check</button><button class="btn" id="sReset">Reset</button></div><div id="sFb"></div>`}};
+const drawOrd=()=>{const s=sorts[0];$('#sBox').innerHTML=`<p>${s.p}</p><p style="font-size:15px;color:var(--mut);margin:0 0 6px">Tap to add. Tap a placed stage to take it back.</p><div class="pool" id="oPool">${ordPool.map((x,i)=>`<button data-p="${i}">${x}</button>`).join('')||'<span style="color:var(--mut)">All placed</span>'}</div><p style="margin:14px 0 6px;font-weight:700">Your order</p><div class="ans" id="oAns">${ordAns.map((x,i)=>`<button data-a="${i}">${i+1}. ${x}</button>`).join('')}</div><div class="acts" style="justify-content:flex-start"><button class="btn pri" id="sCheck">Check</button><button class="btn" id="sReset">Reset</button></div><div id="sFb"></div>`};
+$('#sBox').addEventListener('click',e=>{const s=sorts[si],t=e.target;
+const sb=t.closest('.seg button');if(sb){const r=sb.closest('.srow');r.classList.remove('right','wrong');r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===sb));sel[+r.dataset.i]=+sb.dataset.k;return}
+const pb=t.closest('[data-p]');if(pb){ordAns.push(ordPool.splice(+pb.dataset.p,1)[0]);drawOrd();return}
+const ab=t.closest('#oAns [data-a]');if(ab){ordPool.push(ordAns.splice(+ab.dataset.a,1)[0]);drawOrd();return}
+if(t.id==='sReset'){if(s.t==='b')s.ord=null;renderS();return}
+if(t.id!=='sCheck')return;let r=0,n=0,blank=0;
+if(s.t==='b'){document.querySelectorAll('.srow').forEach(row=>{const i=+row.dataset.i,ok=sel[i]===s.items[i][1];n++;if(sel[i]<0)blank++;if(ok)r++;row.classList.toggle('right',ok);row.classList.toggle('wrong',!ok&&sel[i]>=0)})}
+else if(s.t==='order'){if(ordPool.length){$('#sFb').innerHTML='<div class="fb bad">Place all 8 stages first.</div>';return}document.querySelectorAll('#oAns button').forEach((b,i)=>{const ok=ordAns[i]===s.items[i];n++;if(ok)r++;b.classList.add(ok?'right':'wrong')})}
+else{document.querySelectorAll('td select').forEach(x=>{n++;const ok=x.value===x.dataset.a;if(x.value==='-1')blank++;if(ok)r++;x.classList.toggle('right',ok);x.classList.toggle('wrong',!ok&&x.value!=='-1')})}
+const extra=s.t==='order'&&r<n?` Correct order: ${s.items.join(' → ')}.`:s.t==='table'&&r===n?' The cell wall is why the hypotonic cell gets turgid instead of bursting.':'';
+$('#sFb').innerHTML=`<div class="fb ${r===n?'':'bad'}"><b>${r} of ${n} right.</b>${blank?` ${blank} still blank.`:''}${extra}</div>`});
+
+/* fixes */
+$('#fixList').innerHTML=fixes.map(([k,q,y,b])=>`<div class="fix"><h3><span class="k ${k==='Add'?'add':''}">${k==='Add'?'Add more':'Fix'}</span>${esc(q)}</h3><p class="y ${k==='Add'?'keep':''}"><small>You wrote</small>${esc(y)}</p><p><small>Stronger answer</small>${esc(b)}</p></div>`).join('');
+
+/* routing */
+const views=['cards','quiz','type','sort','fixes'];
+const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:'cards';views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))};
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){location.hash=b.dataset.v;route()}});
+window.addEventListener('hashchange',route);
+
+stats();buildDeck();startQuiz();showT();sTabs();renderS();route();
+}
+</script>
+</body></html>
